@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --canvas: #f5f7fa;
+    --surface: #ffffff;
+    --surface-muted: #f8fafc;
+    --border-hairline: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --ink: #0f172a;
+    --ink-soft: #475569;
+    --ink-muted: #64748b;
+
+    --accent: #0a7b58;
+    --accent-hover: #086346;
+    --accent-soft: #ecfdf5;
+    --accent-ink: #065f46;
+  }
+
+  [data-role="mantenimiento"] {
+    --accent: #0b1f3a;
+    --accent-hover: #14325c;
+    --accent-soft: #f1f5f9;
+    --accent-ink: #0b1f3a;
+  }
+
+  [data-role="residente"] {
+    --accent: #c62828;
+    --accent-hover: #9f1f1f;
+    --accent-soft: #fef2f2;
+    --accent-ink: #991b1b;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: var(--canvas);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono,
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom Leaflet overrides for crisp enterprise map controls */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #e9eef5;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+  padding: 0;
+}
+
+.leaflet-popup-content {
+  margin: 0;
+  min-width: 240px;
+}
+
+.leaflet-popup-tip {
+  box-shadow: none;
+  border: 1px solid #e2e8f0;
+}
+
+.custom-map-pin {
+  background: transparent;
+  border: none;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.animate-shake {
+  animation: shake 0.35s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

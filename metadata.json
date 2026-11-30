@@ -1,0 +1,6 @@
+{
+  "name": "Constructora Pro — Obra & Mantenimiento",
+  "description": "Plataforma operativa para gestión de frentes de obra, cuadrillas en campo, mantenimiento preventivo e incidencias georreferenciadas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
